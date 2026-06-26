@@ -10,7 +10,7 @@ function Sidebar() {
 
   const getAllThreads = async() => {
    try {
-      const response = await fetch("http://localhost:8080/api/chat/thread");
+      const response = await fetch("https://alphagpt-a50i.onrender.com/api/chat/thread");
       const res = await response.json();
       const filteredData = res.map(thread => ({threadId:thread.threadId, title: thread.title}));
 
@@ -40,7 +40,7 @@ const changeThread = async ( newThreadId) => {
 
 
   try{
-  const response = await fetch(`http://localhost:8080/api/chat/thread/${newThreadId}`);
+  const response = await fetch(`https://alphagpt-a50i.onrender.com/api/chat/thread/${newThreadId}`);
  const res = await response.json();
 console.log(res);
 setPrevChats(res);
@@ -57,7 +57,7 @@ setReply(null);
 
 const deleteThread = async(threadId) => {
     try{
-      const response = await fetch (`http://localhost:8080/api/chat/thread/${threadId}`,{method: "DELETE"});
+      const response = await fetch(`https://alphagpt-a50i.onrender.com/api/chat/thread/${threadId}`, {method: "DELETE"});
       const res = await response.json();
     console.log(res);
 

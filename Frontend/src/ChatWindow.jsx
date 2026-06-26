@@ -25,7 +25,7 @@ const [isOpen,setIsOpen] = useState(false);
       })
      };
      try{
-     const response =  await fetch("http://localhost:8080/api/chat",options);
+     const response = await fetch("https://alphagpt-a50i.onrender.com/api/chat", options);
      const res =  await response.json();
      console.log(res);
      setReply(res.reply);
